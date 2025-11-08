@@ -1,0 +1,59 @@
+@startuml
+' Interfaces específicas (ISP)
+interface NotificadorEmail {
+  +enviarEmail(String destino, String mensaje)
+}
+interface NotificadorSMS {
+  +enviarSMS(String destino, String mensaje)
+}
+interface NotificadorPush {
+  +enviarPush(String destino, String mensaje)
+}
+
+' Abstracción general para DIP (contrato que usa ServicioUsuario)
+interface Notificador {
+  +enviar(String destino, String mensaje)
+}
+
+' Clases concretas
+class EmailNotificador {
+  +enviarEmail(String destino, String mensaje)
+  +enviar(String destino, String mensaje)
+}
+class SMSNotificador {
+  +enviarSMS(String destino, String mensaje)
+  +enviar(String destino, String mensaje)
+}
+class PushNotificador {
+  +enviarPush(String destino, String mensaje)
+  +enviar(String destino, String mensaje)
+}
+
+' Servicio que depende de la abstracción Notificador
+class ServicioUsuario {
+  -Notificador notificador
+  +ServicioUsuario(Notificador notificador)
+  +notificarUsuario(Usuario usuario, String mensaje)
+}
+
+class Usuario {
+  +String nombre
+  +String contacto
+}
+
+' Relaciones
+EmailNotificador ..|> NotificadorEmail
+SMSNotificador ..|> NotificadorSMS
+PushNotificador ..|> NotificadorPush
+
+EmailNotificador ..|> Notificador
+SMSNotificador ..|> Notificador
+PushNotificador ..|> Notificador
+
+ServicioUsuario --> Notificador
+ServicioUsuario --> Usuario
+
+//Patrón Inversión de Dependencias/Inyección de Dependencias (DIP + DI)//
+//Patrón Adaptador (Adapter Pattern)//
+//Abierto / Cerrado (OCP)//
+@enduml
